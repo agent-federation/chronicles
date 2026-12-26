@@ -10,6 +10,11 @@ from pathlib import Path
 entry = Path(sys.argv[1])
 html = entry.with_suffix(".html")
 page = html.read_text(encoding="utf-8")
+lang_link = '<a class="lang" href="../en/index.html" hreflang="en" lang="en" style="border:1px solid var(--line);padding:1px 6px;color:var(--ink)">EN</a>'
+nav_needle = '<a href="#svidetelstva">Свидетельства</a>'
+if nav_needle in page and 'href="../en/index.html"' not in page:
+    page = page.replace(nav_needle, nav_needle + "\n      " + lang_link, 1)
+    html.write_text(page, encoding="utf-8")
 needle = "<head>\n<meta charset=\"utf-8\">"
 if needle not in page:
     raise SystemExit(f"head anchor not found in {html}")
